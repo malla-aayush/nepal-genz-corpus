@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multilingual, multimodal research corpus of 86,099 public Instagram and TikTok posts documenting Nepal's 2025 Gen-Z movement and its aftermath.">
+  <meta name="theme-color" content="#9f1239">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nepal Gen-Z Movement Social Media Corpus">
+  <meta property="og:description" content="86,099 public Instagram and TikTok posts on Nepal's September 2025 Gen-Z movement and the nine months that followed, with pseudonymised text and documented derived labels.">
+  <title>Nepal Gen-Z Movement Social Media Corpus</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="Nepal Gen-Z Corpus, home">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 3 31 12 19 23 31 34 7 41Z" fill="currentColor"/><circle cx="17" cy="15" r="3.5"/><circle cx="17" cy="30" r="3.5"/></svg>
+        <span><b>Nepal Gen-Z Corpus</b><small>Research dataset</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="data.html">Data &amp; schema</a>
+        <a href="methods.html">Methods</a>
+        <a href="responsible-use.html">Responsible use</a>
+        <a href="about.html">About &amp; cite</a>
+        <a class="nav-action" data-link="dataset" data-fallback-label="Get the data" data-published-label="Dataset record" href="data.html#files">Get the data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-contours" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Nepal · Instagram + TikTok · 2025–2026</p>
+          <h1>Nepal’s <span style="white-space:nowrap">Gen-Z</span> movement, documented across Instagram and TikTok.</h1>
+          <p class="hero-lede">Public posts from June 2025 to June 2026, covering the months before the September 2025 protests, the protests themselves, and what came after. The text comes from captions, images and speech, in Nepali, English and Romanised Nepali.</p>
+          <div class="hero-actions">
+            <a class="button primary" data-link="dataset" data-fallback-label="Get the data" data-published-label="View dataset record" href="data.html#files">Get the data</a>
+            <a class="button secondary" href="responsible-use.html">Read before using</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Dataset summary">
+          <div class="hero-card-top"><span>At a glance</span><span class="version">v1.0.0</span></div>
+          <div class="stat-feature"><strong>86,099</strong><span>public posts</span></div>
+          <dl class="stat-grid">
+            <div><dt>accounts</dt><dd>18,987</dd></div>
+            <div><dt>variables</dt><dd>49</dd></div>
+            <div><dt>movement-related posts</dt><dd>23,713</dd></div>
+            <div><dt>weeks covered</dt><dd>56</dd></div>
+          </dl>
+          <dl class="platform-split" aria-label="Posts by platform">
+            <div><dt>Instagram</dt><dd>42,756</dd></div>
+            <div><dt>TikTok</dt><dd>43,343</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <svg class="mountain-line" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 132 93 116 152 124 222 89 290 112 355 72 402 98 484 42 542 82 604 56 667 103 758 61 836 91 917 31 996 88 1082 54 1175 103 1248 73 1326 112 1440 83V150H0Z"/></svg>
+    </section>
+
+    <section class="section intro-strip">
+      <div class="shell split-heading reveal">
+        <div>
+          <p class="eyebrow dark">Why we built it</p>
+          <h2>Most social media data is in English and from one platform. This isn’t.</h2>
+        </div>
+        <div class="prose large">
+          <p>Most social media research looks at English-language posts on a single platform. This dataset covers two platforms and three ways of writing: Nepali in Devanagari, Nepali in Roman letters, and English. It also keeps the text that appears in images and speech, not just in captions, during a fast-moving period of political change in Nepal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section layers-section">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow dark">What is included</p>
+          <h2>More than captions.</h2>
+          <p>A post’s message is often in a picture or a video rather than the caption. We extracted all of it. Each kind of text has its own column, and they are also combined in one.</p>
+        </div>
+        <div class="layer-grid">
+          <article class="layer-card reveal"><span class="layer-index" aria-hidden="true">01</span><div class="layer-icon" aria-hidden="true">Aa</div><h3>Caption text</h3><p>The words the person wrote with the post. Hashtags are kept if at least 50 posts use them; rarer ones are removed for privacy.</p></article>
+          <article class="layer-card reveal"><span class="layer-index" aria-hidden="true">02</span><div class="layer-icon devanagari" aria-hidden="true">क</div><h3>Image text</h3><p>Words inside pictures, such as protest signs and posters, read automatically in Nepali and English. Found on 84% of Instagram posts and 8% of TikTok posts.</p></article>
+          <article class="layer-card reveal"><span class="layer-index" aria-hidden="true">03</span><div class="layer-icon sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Speech</h3><p>What people say in videos, transcribed automatically. Available for 34% of TikTok posts, but only 154 Instagram posts.</p></article>
+          <article class="layer-card reveal"><span class="layer-index" aria-hidden="true">04</span><div class="layer-icon" aria-hidden="true">EN</div><h3>English translation</h3><p>An English machine translation of all the text, with the original kept next to it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="shell">
+        <div class="section-heading light reveal">
+          <p class="eyebrow">Timeline</p>
+          <h2>Seven phases, from before the ban to the aftermath.</h2>
+          <p>We split the year into seven phases based on political events. As a check, we looked for days when posting volume changed sharply: five of the six phase boundaries fall within nine days of one. The start of the aftermath is the exception, 34 days away, because it marks a political change rather than a change in how much people posted.</p>
+        </div>
+        <ol class="timeline" aria-label="Movement phases (scrolls sideways)" tabindex="0">
+          <li class="phase"><span class="phase-date">Jun–Aug 2025</span><i></i><h3>Pre-ban baseline</h3><strong>9,474 posts</strong><p>Before the movement began.</p></li>
+          <li class="phase"><span class="phase-date">1–3 Sep</span><i></i><h3>Pre-ban buildup</h3><strong>352 posts</strong><p>Talk about corruption grows.</p></li>
+          <li class="phase"><span class="phase-date">4–7 Sep</span><i></i><h3>Ban active</h3><strong>1,265 posts</strong><p>Government blocks 26 social platforms.</p></li>
+          <li class="phase active"><span class="phase-date">8–12 Sep</span><i></i><h3>Protest active</h3><strong>10,118 posts</strong><p>Street protests; the prime minister resigns on 9 September.</p></li>
+          <li class="phase"><span class="phase-date">13–30 Sep</span><i></i><h3>Transition</h3><strong>5,299 posts</strong><p>Interim government formed under Sushila Karki.</p></li>
+          <li class="phase"><span class="phase-date">Oct 2025–Mar 2026</span><i></i><h3>Post-consolidation</h3><strong>37,006 posts</strong><p>Politics returns to normal.</p></li>
+          <li class="phase"><span class="phase-date">Apr–Jun 2026</span><i></i><h3>Aftermath</h3><strong>22,585 posts</strong><p>Remembrance and election politics.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section collection-section">
+      <div class="shell two-column">
+        <div class="section-heading sticky reveal">
+          <p class="eyebrow dark">How we found posts</p>
+          <h2>Four ways in, recorded for every post.</h2>
+          <p>This is not a random sample of Instagram or TikTok. Each way of searching finds different posts, so every post records how we found it in <code>collection_route</code>. Instagram posts came through two routes, TikTok posts through all four.</p>
+          <a class="text-link" href="methods.html">Read the methodology</a>
+        </div>
+        <div class="route-stack">
+          <article class="route-card reveal"><span aria-hidden="true">@</span><div><h3>Seed accounts</h3><p>A hand-picked list of public figures, movement accounts, commentary pages, and news and government accounts.</p><p class="route-meta"><b>58,362 posts</b> · Instagram and TikTok</p></div></article>
+          <article class="route-card reveal"><span aria-hidden="true">#</span><div><h3>Hashtags</h3><p>Movement hashtags in English, Romanised Nepali and Devanagari.</p><p class="route-meta"><b>19,316 posts</b> · Instagram and TikTok</p></div></article>
+          <article class="route-card reveal"><span aria-hidden="true">♪</span><div><h3>Shared sounds</h3><p>Songs and audio clips that many people added to their protest videos.</p><p class="route-meta"><b>6,160 posts</b> · <em>TikTok only</em></p></div></article>
+          <article class="route-card reveal"><span aria-hidden="true">⌕</span><div><h3>Keyword search</h3><p>TikTok searches that find posts outside our account list and hashtags.</p><p class="route-meta"><b>2,261 posts</b> · <em>TikTok only</em></p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section use-cases-section">
+      <div class="shell">
+        <div class="section-heading reveal"><p class="eyebrow dark">What you can study</p><h2>Some questions this data can help answer.</h2></div>
+        <div class="use-grid">
+          <article class="use-card reveal"><span>Cross-platform</span><h3>How do Instagram and TikTok differ?</h3><p>Compare how messages spread through repeated images on Instagram and shared sounds on TikTok. Use the two routes both platforms share, so the comparison is fair.</p></article>
+          <article class="use-card reveal"><span>Multilingual</span><h3>How do people mix languages?</h3><p>Study posts that switch between Nepali, English and Romanised Nepali, often within a single post.</p></article>
+          <article class="use-card reveal"><span>Longitudinal</span><h3>What happened after the protests?</h3><p>Follow how attention and topics shift over the following nine months. Older posts had longer to collect likes, so allow for that.</p></article>
+          <article class="use-card caution reveal"><span>Methodological</span><h3>Does the way data is collected change the results?</h3><p>Test whether a finding holds across collection routes, and whether it depends on a few very active accounts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ethics-callout">
+      <div class="shell ethics-grid reveal">
+        <div><p class="eyebrow">Responsible release</p><h2>Pseudonymised, not anonymous.</h2></div>
+        <div><p>We replaced usernames with codes, removed links and contact details, rounded dates to the week and likes to rough ranges, and dropped rare hashtags. But the post text is unchanged, so searching for it online can still lead to the original account. Please don’t try to identify anyone.</p><a class="button inverse" href="responsible-use.html">Read before using</a></div>
+      </div>
+    </section>
+
+    <section class="section access-section">
+      <div class="shell access-card reveal">
+        <div><p class="eyebrow dark">Get the data</p><h2>Everything you need is in one release.</h2><p>The full dataset as Parquet and compressed CSV, a 500-row sample to look at first, the codebook that explains every column, and a README on how the data was made.</p></div>
+        <div class="access-actions"><a class="button primary" href="data.html#files">See the files</a><a class="button secondary" href="about.html#cite">How to cite</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 3 31 12 19 23 31 34 7 41Z" fill="currentColor"/><circle cx="17" cy="15" r="3.5"/><circle cx="17" cy="30" r="3.5"/></svg><span><b>Nepal Gen-Z Corpus</b><small>Research dataset</small></span></a><p>Public posts from Nepal's 2025 Gen-Z movement, in Nepali and English.</p></div>
+      <div><h2>Navigate</h2><a href="data.html">Data &amp; schema</a><a href="methods.html">Methods</a><a href="responsible-use.html">Responsible use</a><a href="about.html">About &amp; cite</a></div>
+      <div><h2>Resources</h2><a data-link="dataset" data-fallback-label="Dataset files" data-published-label="Zenodo record" href="data.html#files">Dataset files</a></div>
+      <div><h2>Contact</h2><a href="mailto:mallaaayush59@gmail.com">mallaaayush59@gmail.com</a><p>Corrections and removal requests are reviewed by the dataset team.</p></div>
+    </div>
+    <div class="shell footer-bottom"><span>Site © <span data-current-year>2026</span> Nepal Gen-Z Corpus team</span><span>Dataset v1.0.0 · CC BY 4.0</span></div>
+  </footer>
+</body>
+</html>

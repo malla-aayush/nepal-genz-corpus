@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Nepal Gen-Z Movement Social Media Corpus was collected, processed, labelled and protected, and what remains uncertain.">
+  <meta name="theme-color" content="#9f1239">
+  <title>Methods · Nepal Gen-Z Corpus</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="Nepal Gen-Z Corpus, home">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 3 31 12 19 23 31 34 7 41Z" fill="currentColor"/><circle cx="17" cy="15" r="3.5"/><circle cx="17" cy="30" r="3.5"/></svg>
+        <span><b>Nepal Gen-Z Corpus</b><small>Research dataset</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="data.html">Data &amp; schema</a>
+        <a href="methods.html">Methods</a>
+        <a href="responsible-use.html">Responsible use</a>
+        <a href="about.html">About &amp; cite</a>
+        <a class="nav-action" data-link="dataset" data-fallback-label="Get the data" data-published-label="Dataset record" href="data.html#files">Get the data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero methods-hero"><div class="shell page-hero-grid"><div><p class="eyebrow">Methods</p><h1>How we collected and processed the data.</h1><p>For every post we record how we found it, which kinds of text it has, and which labels came from the platform, from a model, or from us.</p></div><div class="method-badge"><span>Posting window</span><strong>1 Jun 2025 –<br>18 Jun 2026</strong><small>Posts were collected retrospectively, between 27 May and 18 June 2026, so only posts still public then are included, and earlier posts had longer to accumulate engagement.</small></div></div></section>
+
+    <section class="section"><div class="shell">
+      <div class="section-heading reveal"><p class="eyebrow dark">Step by step</p><h2>Six steps from search to release.</h2></div>
+      <ol class="pipeline" aria-label="Dataset pipeline">
+        <li class="pipeline-step reveal"><span>1</span><h3>Discover</h3><p>Choose accounts, hashtags, search terms and sounds.</p></li>
+        <li class="pipeline-step reveal"><span>2</span><h3>Collect</h3><p>Download public posts with Apify scrapers.</p></li>
+        <li class="pipeline-step reveal"><span>3</span><h3>Normalise</h3><p>Put both platforms in the same format and remove duplicate posts.</p></li>
+        <li class="pipeline-step reveal"><span>4</span><h3>Enrich</h3><p>Read text in images, transcribe speech, label languages and translate.</p></li>
+        <li class="pipeline-step reveal"><span>5</span><h3>Label</h3><p>Mark posts about the movement, code account roles, group similar posts.</p></li>
+        <li class="pipeline-step reveal"><span>6</span><h3>Protect</h3><p>Replace usernames, remove contact details, round dates and counts, drop rare hashtags.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="section collection-dark"><div class="shell two-column">
+      <div class="section-heading sticky light reveal"><p class="eyebrow">How we found posts</p><h2>Each route finds different posts.</h2><p>Each way of searching reaches a different part of the platform. If a post turned up more than once, we kept one copy, and <code>collection_route</code> records the route of that copy. On Instagram we used accounts and hashtags only.</p></div>
+      <div class="method-list">
+        <article class="method-item reveal"><span>Account<br><small>IG + TikTok</small></span><div><h3>Chosen accounts</h3><p>41 Instagram and 36 TikTok accounts from a curated seed list: public figures, movement organisers, commentary hubs, news organisations and state institutions. Public figures and pre-existing pages were included only with at least 20,000 followers. 58,362 posts.</p></div></article>
+        <article class="method-item reveal"><span>Hashtag<br><small>IG + TikTok</small></span><div><h3>Movement hashtags</h3><p>The same 23 hashtags on both platforms, in English, Romanised Nepali and Devanagari, so posts in any of the three scripts are found. 19,316 posts.</p></div></article>
+        <article class="method-item reveal"><span>Sound<br><small>TikTok only</small></span><div><h3>Shared sounds</h3><p>31 TikTok sounds that were reused in protest videos. They find posts whose link to the movement is in the audio, not the caption. 6,160 posts.</p></div></article>
+        <article class="method-item reveal"><span>Search<br><small>TikTok only</small></span><div><h3>Keyword searches</h3><p>19 searches in English, Romanised Nepali and Devanagari. They find posts that use none of our hashtags and come from none of our accounts. 2,261 posts.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="shell">
+      <div class="section-heading reveal"><p class="eyebrow dark">Text processing</p><h2>Three kinds of text, plus a translation.</h2><p>Each kind of text has its own column, even where they are also combined.</p></div>
+      <div class="processing-grid">
+        <article class="process-card reveal"><span class="process-label">Caption</span><h3>The caption</h3><ul><li>Kept word for word, except for removed personal details</li><li>Script and language labels</li><li>Emoji counts and common hashtags</li><li>Contact details replaced with placeholder tokens</li></ul></article>
+        <article class="process-card reveal"><span class="process-label">Image</span><h3>Text in images</h3><ul><li>EasyOCR in English and Devanagari</li><li>Images, carousels and slideshows: 84% of Instagram posts, 8% of TikTok posts</li><li>Whether it exists, and its length, are recorded</li><li>Separate <code>text_ocr</code> column</li></ul></article>
+        <article class="process-card reveal"><span class="process-label">Audio</span><h3>Speech in videos</h3><ul><li>Whisper large-v3 through faster-whisper</li><li>Mainly TikTok videos: 34% of TikTok posts, but only 154 Instagram posts</li><li>Whether it exists, and its length, are recorded</li><li>Separate <code>text_transcript</code> column</li></ul></article>
+        <article class="process-card reveal"><span class="process-label">Translation</span><h3>English translation</h3><ul><li>Caption, image text and speech translated separately into English</li><li>Original text retained</li><li>Source language and translation status recorded</li><li>Useful for reading across languages, but no replacement for the original</li></ul></article>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="shell two-column">
+      <div class="section-heading sticky reveal"><p class="eyebrow dark">Software</p><h2>Tools and versions.</h2><p>Versions are those installed in the project’s Python environment.</p></div>
+      <div class="file-table-wrap reveal" role="region" aria-label="Software used" tabindex="0"><table class="file-table">
+        <caption class="sr-only">Software used in processing</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">Tool</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="var-cell">Collection</td><td data-label="Tool">Apify actors</td><td data-label="Notes">Public Instagram and TikTok interfaces</td></tr>
+          <tr><td class="var-cell">Image text</td><td data-label="Tool">EasyOCR 1.7.2</td><td data-label="Notes">One reader for English and Nepali (Devanagari)</td></tr>
+          <tr><td class="var-cell">Speech</td><td data-label="Tool">faster-whisper 1.2.1</td><td data-label="Notes">Whisper large-v3 model</td></tr>
+          <tr><td class="var-cell">Translation</td><td data-label="Tool">NLLB-200 distilled 600M</td><td data-label="Notes">48,271 posts translated; 36,417 passed through unchanged; 1,411 marked pending</td></tr>
+          <tr><td class="var-cell">Language</td><td data-label="Tool">Rule-based Nepali detector; langdetect 1.0.9</td><td data-label="Notes">Rules first, then platform label or langdetect as fallback</td></tr>
+          <tr><td class="var-cell">Near-duplicates</td><td data-label="Tool">MinHash; ImageHash 4.3.2</td><td data-label="Notes">Text and perceptual image similarity</td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
+
+    <section class="section" id="relevance"><div class="shell two-column">
+      <div class="section-heading sticky reveal"><p class="eyebrow dark">Movement relevance</p><h2>Three steps to find movement-related posts.</h2><p>Not every collected post is about the movement. We sorted them in three steps and released the result of each, so you can use a stricter or looser definition.</p></div>
+      <div class="note-stack">
+        <article class="note-card reveal"><span>Stage 1 · <code>is_relevant_classifier</code></span><h3>Classifier: 24,926 posts</h3><p>A classifier trained on posts we labelled by hand, separately for each platform. It represents each post with multilingual E5 embeddings and gives it a score from 0 to 1; posts scoring 0.5 or more count as relevant. The score is in <code>relevance_prob</code>.</p></article>
+        <article class="note-card reveal"><span>Stage 2 · <code>is_relevant_clean</code></span><h3>Language filter: 24,617 posts</h3><p>Removes posts in languages other than Nepali, English or Hindi, unless they contain a movement keyword or come from one of our chosen accounts.</p></article>
+        <article class="note-card reveal"><span>Stage 3 · <code>is_relevant_ontopic</code></span><h3>On-topic check: 23,713 posts</h3><p>A post is removed only when a locally run Qwen2.5-14B model judges it off-topic and other evidence agrees, such as an explicit reference to another country's protests. This is the main movement-related subset.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section validation-section"><div class="shell">
+      <div class="section-heading light reveal"><p class="eyebrow">Reliability</p><h2>What we checked, and what we haven’t.</h2></div>
+      <div class="validation-grid">
+        <article class="validation-card reveal"><strong>Classifier output</strong><h3>Relevance</h3><p>Every post has the classifier score and the result of all three steps. Accuracy figures will be added here. Until then, check results separately by platform and phase rather than trusting one overall number.</p></article>
+        <article class="validation-card reveal"><strong>Tested</strong><h3>Privacy checks</h3><p>Automated tests check the release for identifying columns, unhashed mentions, links and contact details. Masking is pattern-based, so contact details in unusual formats can still slip through; please report any you find.</p></article>
+        <article class="validation-card warn reveal"><strong>Use caution</strong><h3>Language</h3><p>Accuracy not measured. Hashtags are included in detection, so posts with English hashtags may be labelled English.</p></article>
+        <article class="validation-card warn reveal"><strong>Use caution</strong><h3>Near-duplicates</h3><p>Groups were made automatically and haven’t been checked by hand. They don’t prove copying, coordination or who influenced whom.</p></article>
+        <article class="validation-card warn reveal"><strong>Use caution</strong><h3>Account roles</h3><p>Only 69 prominent accounts have a role. Blank means not coded, not ordinary.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="shell access-card reveal">
+      <div><p class="eyebrow dark">Documentation</p><h2>Start with the README.</h2><p>The README explains how the data was made, and the codebook and its notes explain each column. Read both before drawing conclusions.</p></div>
+      <div class="access-actions"><a class="button primary" href="downloads/DATASET_README.md">Dataset README</a><a class="button secondary" href="data.html#schema">Browse the schema</a></div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 3 31 12 19 23 31 34 7 41Z" fill="currentColor"/><circle cx="17" cy="15" r="3.5"/><circle cx="17" cy="30" r="3.5"/></svg><span><b>Nepal Gen-Z Corpus</b><small>Research dataset</small></span></a><p>Public posts from Nepal's 2025 Gen-Z movement, in Nepali and English.</p></div>
+      <div><h2>Navigate</h2><a href="data.html">Data &amp; schema</a><a href="methods.html">Methods</a><a href="responsible-use.html">Responsible use</a><a href="about.html">About &amp; cite</a></div>
+      <div><h2>Resources</h2><a data-link="dataset" data-fallback-label="Dataset files" data-published-label="Zenodo record" href="data.html#files">Dataset files</a></div>
+      <div><h2>Contact</h2><a href="mailto:mallaaayush59@gmail.com">mallaaayush59@gmail.com</a><p>Corrections and removal requests are reviewed by the dataset team.</p></div>
+    </div>
+    <div class="shell footer-bottom"><span>Site © <span data-current-year>2026</span> Nepal Gen-Z Corpus team</span><span>Dataset v1.0.0 · CC BY 4.0</span></div>
+  </footer>
+</body>
+</html>
