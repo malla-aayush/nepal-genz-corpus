@@ -21,9 +21,9 @@ All counts and figures were measured from the released data.
 | `author_pseudonym` † | text | 100% | 18,987 distinct | Code for the account that posted. The same account has the same code in every row. It cannot be turned back into a username. |
 | `platform` | text | 100% | `tiktok`, `instagram` | Source platform. |
 | `phase` † | text | 100% | `before_ban`, `before_protest`, `active_protest`, `political_transition`, `post_transition`, `aftermath` | Political phase, based on the posting date. The phases and their dates are listed in `README.md`. |
-| `iso_year_week` | text | 100% | 56 distinct, e.g. `2025-W37` | Week of posting (ISO year and week number), given instead of the exact date. |
+| `iso_year_week` | text | 100% | 56 distinct, e.g. `2025-W37` | Week of posting (ISO year and week number). Combined with `dow_npt`, it gives the exact posting date. |
 | `hour_block_npt` | text | 100% | `00-05 night`, `06-11 morning`, `12-17 afternoon`, `18-23 evening` | Six-hour block of the posting time in Nepal time. |
-| `dow_npt` | text | 100% | `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun` | Day of week in Nepal time. |
+| `dow_npt` | text | 100% | `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun` | Day of the week in Nepal time. Combined with `iso_year_week`, it gives the exact posting date. |
 | `language` † | text | 94% | 101 distinct | Language of the caption, detected automatically. Read the note below before counting posts by language. |
 | `language_source` | text | 100% | `rule`, `fallback`, `platform`, `none` | How `language` was decided: our Nepali rules (`rule`), a general language-detection tool (`fallback`), the platform's own label (`platform`), or no label (`none`). |
 | `script` | text | 100% | `devanagari`, `latin`, `mixed` | Writing system of the caption. |
@@ -79,7 +79,7 @@ We assigned the phases ourselves; the platforms do not provide them. They are th
 
 The paper's analysis ends on 12 June 2026, but `aftermath` here runs to 18 June, the end of our collection. This adds 389 TikTok posts that the paper does not cover.
 
-Note that `phase` can narrow down a post's date more than `iso_year_week` does. For example, a `before_protest` post must be from one of four days.
+Because `iso_year_week` and `dow_npt` together give the exact date, `phase` adds no further date detail.
 
 ### `collection_route`
 

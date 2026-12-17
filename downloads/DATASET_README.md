@@ -12,7 +12,7 @@ This dataset brings together public Instagram and TikTok posts collected around 
 For each post, the dataset gives the text we could find in three places: the caption, text shown in images, and speech in videos. Each source is kept in its own column and also combined into one text column. The dataset also includes:
 
 - an English version of the text;
-- basic post information, made less precise to protect privacy (for example, the week of posting instead of the exact date);
+- basic post information, with some details made less precise to protect privacy (for example, likes and views are given as ranges, not exact numbers);
 - how each post was collected; and
 - labels we added, such as whether a post is about the movement, which political phase it belongs to, its language and script, and whether it is a near-copy of other posts.
 
@@ -146,7 +146,7 @@ These replacements were made automatically by matching patterns, and text read f
 
 To make posts harder to trace, some information is less precise than on the platforms:
 
-- **Dates** are given as ISO weeks (for example, `2025-W37`) instead of exact dates and times.
+- **Time of posting** is given as a six-hour block (for example, `06-11 morning`), not the exact time. The date is given as an ISO week (for example, `2025-W37`) and a day of the week (`dow_npt`). Together these give the exact date of each post, so the dataset does **not** hide posting dates.
 - **Likes, views, shares, comments and followers** are grouped into ranges (buckets) instead of exact counts. For example, a post with 4,732 likes is shown as `1k-10k`.
 - **Hashtags** used by fewer than 50 posts are left out, because rare hashtags can identify people. `hashtag_count_rare_dropped` shows how many were left out of each post.
 
