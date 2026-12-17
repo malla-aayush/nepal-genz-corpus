@@ -273,12 +273,12 @@ def composition_html(df) -> str:
     route_rows.append(["All routes"] + [fmt((df.platform == p).sum()) for p, _ in platforms]
                       + [fmt(len(df)), pct(on.mean())])
 
-    phases = ["pre_ban_baseline", "pre_ban_buildup", "ban_active", "protest_active",
-              "transition", "post_consolidation", "aftermath"]
+    phases = ["before_ban", "before_protest", "active_protest", "political_transition",
+              "post_transition", "aftermath"]
     phase_rows = []
     for ph in phases:
         sub = df.phase == ph
-        phase_rows.append([ph.replace("_", " ").capitalize().replace("Pre ban", "Pre-ban").replace("Post consolidation", "Post-consolidation")]
+        phase_rows.append([ph.replace("_", " ").capitalize().replace("Post transition", "Post-transition")]
                           + [fmt((sub & (df.platform == p)).sum()) for p, _ in platforms]
                           + [fmt(sub.sum()), fmt((sub & on).sum())])
 
