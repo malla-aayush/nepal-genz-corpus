@@ -9,9 +9,14 @@ DOI: [10.5281/zenodo.25271820](https://doi.org/10.5281/zenodo.25271820)
 
 This dataset brings together public Instagram and TikTok posts collected around Nepal’s Gen-Z protest movement of September 2025. It covers posts published between June 2025 and June 2026, including the months leading up to the protests, the protests themselves, and their aftermath.
 
-For each post, the dataset provides available text from the caption, images, and speech. These sources are stored separately and combined into a single text field. The release also includes English machine translations, coarsened metadata, the route through which each post was collected, and derived variables describing movement relevance, political phase, language and script, account role, and near-duplicate grouping.
+For each post, the dataset gives the text we could find in three places: the caption, text shown in images, and speech in videos. Each source is kept in its own column and also combined into one text column. The dataset also includes:
 
-The dataset can support research on protest communication, multilingual and multimodal social media, cross-platform comparison, and the effects of collection methods on the composition of social media corpora.
+- an English version of the text;
+- basic post information, made less precise to protect privacy (for example, the week of posting instead of the exact date);
+- how each post was collected; and
+- labels we added, such as whether a post is about the movement, which political phase it belongs to, its language and script, and whether it is a near-copy of other posts.
+
+The dataset can support research on protest communication, posts in more than one language, the link between text, images and speech, differences between Instagram and TikTok, and how the way data is collected shapes what a dataset contains.
 
 ## Files
 
@@ -33,11 +38,11 @@ The dataset contains 86,099 posts:
 
 Among these, 23,713 posts are labelled as movement-related, indicated by `is_relevant_ontopic = 1`.
 
-The posts come from 18,987 pseudonymous accounts. Coverage extends from ISO week 2025-W22 to 2026-W25. Each row represents one post, and the main dataset contains 49 columns.
+The posts come from 18,987 accounts, each identified by a code instead of a username. The posts run from ISO week 2025-W22 (the week starting 26 May 2025) to 2026-W25 (the week ending 21 June 2026). Each row is one post, and the dataset has 49 columns.
 
 ## Data collection
 
-We collected the posts retrospectively between 27 May and 18 June 2026 using Apify scrapers for public Instagram and TikTok content. Because collection took place after the events, the dataset includes only posts that were still publicly accessible at the time of retrieval. Posts deleted or made private before collection are not included.
+We collected the posts between 27 May and 18 June 2026, after the events, using Apify scraping tools for public Instagram and TikTok content. Because of this, the dataset only contains posts that were still public when we collected them. Posts that had been deleted or made private by then are missing.
 
 We used four collection routes:
 
@@ -48,13 +53,13 @@ We used four collection routes:
 
 The account lists included public figures, institutional and news accounts, accounts created around the movement, and pre-existing public pages that became active during it. Public figures and pre-existing pages were included only when they were relevant to the movement and had at least 20,000 followers.
 
-The `collection_route` field records how each retained post entered the dataset. When more than one route returned the same post, we kept one record and retained the collection route attached to that record.
+The `collection_route` column records how each post entered the dataset. Some posts were found through more than one route. We kept only one copy of each post, and `collection_route` gives the route of the copy we kept, so it does not list every route that found the post.
 
 ## Text from captions, images, and speech
 
-A post’s message may appear in its caption, in text displayed in an image, or in speech. The dataset preserves these sources separately so researchers can study them individually or together.
+A post’s message may be in its caption, in text shown in an image, or in what someone says in a video. The dataset keeps these separate, so they can be studied on their own or together.
 
-Image text was extracted with EasyOCR using its English and Nepali Devanagari models. Speech was transcribed with Whisper large-v3 through faster-whisper.
+Text in images was read automatically with EasyOCR (optical character recognition), using its English and Nepali Devanagari models. Speech was turned into text automatically with Whisper large-v3, run through faster-whisper.
 
 The combined `text` field contains all available text for a post:
 
@@ -62,62 +67,66 @@ The combined `text` field contains all available text for a post:
 - text extracted from images follows an `[OCR]` marker; and
 - transcribed speech follows a `[TRANSCRIPT]` marker.
 
-Image text and speech transcripts are also available separately in `text_ocr` and `text_transcript`. The `text_source` field records which sources are available for each post.
+Image text and speech transcripts are also given on their own in `text_ocr` and `text_transcript`. The `text_source` column shows which of the three sources each post has.
 
 ## English translation
 
-Caption text, image text, and speech transcripts were translated into English using the distilled 600-million-parameter version of NLLB-200. The three text sources were translated separately and then combined so that material appearing after the `[OCR]` and `[TRANSCRIPT]` markers was not lost.
+Captions, image text and speech transcripts were translated into English automatically with NLLB-200 (the smaller, 600-million-parameter version). Each of the three was translated on its own and then joined together, so that the image text and speech after the `[OCR]` and `[TRANSCRIPT]` markers were also translated.
 
-Text identified as English was copied without translation. The English rendering is stored in `text_english`, while the original-language text remains available for comparison.
+Text that was already in English was copied over without translation. The English version is in `text_english`, and the original text stays in `text` for comparison. 1,411 posts have no English version; 1,410 of them have no text at all. The `translation_status` column shows which case applies to each post.
 
 ## Language and script labels
 
-The dataset includes derived labels for language and writing system. A rule-based detector identifies Devanagari Nepali and Romanised Nepali. When the rule-based system cannot assign a language, the pipeline uses the platform-provided language label or a statistical detector as a fallback. The `language_source` field records which method produced the label.
+Each post has a language label and a script (writing system) label, both assigned automatically. A set of hand-written rules first looks for Nepali, in Devanagari or in Latin letters (Romanised Nepali). If the rules cannot decide, we used the language reported by the platform or a general language-detection tool instead. The `language_source` column shows which method gave each label.
 
-Language detection was performed on the full caption, including hashtags. Captions containing English or Latin-script hashtags may therefore be labelled as English even when the main text is in Nepali. Language distributions should be interpreted with this limitation in mind and alongside the language guidance in the codebook.
+The language was detected on the whole caption, hashtags included. A Nepali caption with English hashtags may therefore be labelled as English. Treat counts by language as approximate, and see the note on `language` in the codebook.
 
 ## Movement-relevance labels
 
-The full collection includes posts that are not directly related to the movement. We assigned movement relevance in three stages and retained the result of each stage as a separate field.
+Many posts in the collection are not about the movement. We decided which ones are in three steps, and kept the result of each step in its own column.
 
-1. **Initial classifier.** A logistic-regression classifier was trained separately for each platform using multilingual E5 sentence embeddings and hand-labelled posts. It labelled 24,926 posts as relevant. The result is stored in `is_relevant_classifier`.
-2. **Language and keyword filtering.** We removed posts written in languages other than Nepali, English, or Hindi when they contained no movement keyword and did not come from a seed-list account. This left 24,617 posts, recorded in `is_relevant_clean`.
-3. **On-topic filtering.** A post was removed only when a locally run Qwen2.5-14B model judged it to be off-topic and additional evidence supported that decision, such as an explicit reference to protests in another country. The final label identifies 23,713 movement-related posts and is stored in `is_relevant_ontopic`.
+1. **Automatic classifier.** A model trained on hand-labelled posts (a logistic-regression classifier on multilingual E5 text embeddings, trained separately for each platform) marked 24,926 posts as about the movement. Result: `is_relevant_classifier`. Its score for each post is in `relevance_prob`.
+2. **Language and keyword check.** We removed posts that were not in Nepali, English or Hindi, unless they contained a movement keyword or came from one of our seed accounts. This step marks 24,617 posts. Result: `is_relevant_clean`.
+3. **Topic check.** A language model (Qwen2.5-14B, run on our own computer) read the posts. We removed a post only when the model judged it off-topic and there was a second clear sign, such as a reference to protests in another country. This step marks 23,713 posts. Result: `is_relevant_ontopic`.
 
-These labels are model- and rule-derived estimates, not ground truth. Their validation and limitations are discussed in the accompanying paper.
+For most analyses, use `is_relevant_ontopic = 1`. These labels come from models and rules, so they will contain mistakes. How well they work is reported in the accompanying paper.
 
-## Other derived variables
+## Other labels we added
 
-Near-duplicate groups were created using MinHash text similarity and perceptual image hashing. The `author_actor_role` field gives a hand-coded role for 69 accounts on the curated seed list, and `location_bucket` gives a rough inside-or-outside-Nepal category inferred from hashtags and text. The codebook describes each of these fields in detail.
+- **Near-copies.** Posts with almost the same text or images are grouped together. Groups were found automatically, by comparing text (MinHash) and images (perceptual hashing).
+- **Account role.** `author_actor_role` gives a role we coded by hand for 69 prominent accounts on our seed list, such as public figure or news outlet. All other accounts are blank.
+- **Location.** `location_bucket` gives a rough guess, from hashtags and text, of whether a post was made inside or outside Nepal.
+
+The codebook explains each of these columns.
 
 ## Political phases
 
-We assigned each post to a political phase using its publication date in Nepal time. The `phase` field is therefore author-defined rather than directly measured from the platforms. The seven phases, their boundaries, and the events used to define them are listed below.
+We placed each post in one of seven political phases, based on the date it was posted (in Nepal time). We chose the phases and their dates ourselves, based on events; the platforms do not provide them. The table lists the phases, their dates and the event that marks each one.
 
 | Phase | Dates (Nepal time) | Posts | Defining event |
 |---|---|---:|---|
 | `pre_ban_baseline` | 1 Jun 2025 – 31 Aug 2025 | 9,474 | Baseline period before movement activity |
 | `pre_ban_buildup` | 1 Sep 2025 – 3 Sep 2025 | 352 | Corruption discourse intensifies ahead of the ban |
 | `ban_active` | 4 Sep 2025 – 7 Sep 2025 | 1,265 | Government blocks 26 social platforms |
-| `protest_active` | 8 Sep 2025 – 12 Sep 2025 | 10,118 | Street protests; 9 Sept resignation of the prime minister |
+| `protest_active` | 8 Sep 2025 – 12 Sep 2025 | 10,118 | Street protests; the prime minister resigns on 9 September |
 | `transition` | 13 Sep 2025 – 30 Sep 2025 | 5,299 | Interim government formed under Sushila Karki |
 | `post_consolidation` | 1 Oct 2025 – 31 Mar 2026 | 37,006 | Politics settles into ordinary contention |
 | `aftermath` | 1 Apr 2026 – 18 Jun 2026 | 22,585 | Long tail of commemoration and electoral politics |
 
-As an independent check, we applied changepoint detection to daily posting volume. The analysis identified shifts on:
+As a check, we used a statistical method (changepoint detection) to find days when the number of posts per day changed sharply. It found changes on:
 
 - 4 September 2025;
 - 29 September 2025;
 - 26 February 2026; and
 - 27 May 2026.
 
-The beginning of the platform-ban phase coincides exactly with a detected shift. Most other phase boundaries fall within two to nine days of a detected change. The aftermath boundary is 34 days from the nearest shift because it marks a political development rather than a change in posting volume.
+The start of the ban phase falls on exactly one of these dates. Most other phase boundaries are within two to nine days of one. The start of the aftermath phase is 34 days from the nearest change, because it marks a political development, not a change in how much people posted.
 
 ## Pseudonymisation and privacy
 
-Usernames are replaced with salted hashes. The same account receives the same pseudonymous code throughout the dataset, allowing posts from one account to be linked across rows. The salt is not distributed, so the original usernames cannot be recovered directly from the released identifiers.
+Usernames are replaced with codes, made with a one-way method (a salted hash). An account has the same code in every row, so all posts from one account can be grouped together. The secret value used to make the codes (the salt) is not shared, so the codes cannot be turned back into usernames.
 
-Mentions inside post text are replaced with pseudonymous handles such as `@user_<code>`. The processing pipeline also replaces:
+Usernames mentioned inside the text are replaced with codes such as `@user_<code>`. We also replaced:
 
 - web links with `[URL]`;
 - email addresses with `[EMAIL]`;
@@ -125,13 +134,17 @@ Mentions inside post text are replaced with pseudonymous handles such as `@user_
 - long card or account numbers with `[NUMBER]`; and
 - passcodes and similar sensitive strings with `[REDACTED]`.
 
-This replacement is pattern-based, and OCR output can be noisy. Contact information written in unusual formats may therefore remain. Please notify us if you find information that should have been removed.
+These replacements were made automatically by matching patterns, and text read from images can be messy. Contact details written in unusual ways may therefore remain. Please tell us if you find anything that should have been removed.
 
-Exact timestamps are replaced with ISO weeks, and engagement values are reported in order-of-magnitude bands. Hashtags used by fewer than 50 posts are withheld. The `hashtag_count_rare_dropped` field records how many hashtags were removed from each post.
+To make posts harder to trace, some information is less precise than on the platforms:
+
+- **Dates** are given as ISO weeks (for example, `2025-W37`) instead of exact dates and times.
+- **Likes, views, shares, comments and followers** are grouped into ranges (buckets) instead of exact counts. For example, a post with 4,732 likes is shown as `1k-10k`.
+- **Hashtags** used by fewer than 50 posts are left out, because rare hashtags can identify people. `hashtag_count_rare_dropped` shows how many were left out of each post.
 
 ### Pseudonymised does not mean anonymous
 
-This dataset is pseudonymised, not anonymised. The distinction is important because the post text remains available and approximately 95% of non-empty captions appear only once in the dataset. Searching for a distinctive passage online may lead back to the original post and account. Researchers should therefore treat the dataset as containing personal data. See "Licence and responsible use" below for how we ask the data to be used.
+Pseudonymised means usernames are replaced with codes. It does not mean people cannot be identified. The post text is still included, and about 95% of captions appear only once in the dataset. Searching online for a caption may therefore lead back to the original post and account. Please treat the dataset as personal data. See "Licence and responsible use" below for how we ask you to use it.
 
 ## Potential research uses
 
@@ -151,35 +164,37 @@ Several features of the dataset can produce misleading results if they are ignor
 
 ### Account concentration
 
-Use `author_pseudonym` when estimating uncertainty or resampling the data. The most active 1% of accounts produced between 42% and 53% of movement-related posts. Treating every row as independent will therefore produce uncertainty estimates that are too narrow.
+A few accounts posted a great deal. The most active 1% of accounts made 42% (Instagram) and 53% (TikTok) of movement-related posts. Posts from the same account are not independent, so treating every row as separate makes results look more certain than they are. Group by `author_pseudonym` when calculating confidence intervals or standard errors.
 
 ### Collection routes
 
-Posts collected through accounts, hashtags, keyword searches, and shared sounds do not represent equivalent samples. Each route captures a different part of a platform, and estimated rates can vary across routes.
+Posts found through accounts, hashtags, keyword searches and sounds are different kinds of samples. Each route picks up a different part of a platform, so results can differ by route.
 
-A rate calculated over the entire corpus is a weighted mixture of these collection routes. It should not be interpreted as an estimate for Instagram, TikTok, or Nepali social media as a whole.
+A figure calculated over the whole dataset mixes all four routes. It is not an estimate for Instagram, TikTok or Nepali social media as a whole.
 
-For cross-platform comparisons, restrict the analysis to the two routes used on both platforms (accounts and hashtags), or report results separately by `collection_route`.
+To compare Instagram with TikTok, use only the two routes used on both platforms (accounts and hashtags), or report results separately for each `collection_route`.
 
 ### Engagement
 
-Engagement values are reported in bands. These fields support ranking and broad comparison, but they should not be used to calculate exact engagement totals or differences.
+Likes, views, shares, comments and followers are given as ranges (buckets), not exact numbers. You can use them to rank or roughly compare posts, but not to add up or average exact figures.
 
-Engagement was measured when the posts were collected. Posts from the protest period had been online for approximately nine months, whereas posts from the aftermath had been online for no more than about ten weeks. Cumulative engagement is therefore not directly comparable across phases unless the difference in observation time is addressed.
+These numbers were recorded on the day we collected each post. Posts from the protests had been online for about nine months by then, while posts from the aftermath had been online for ten weeks at most. Older posts have had more time to gather likes and views, so compare engagement across phases with care.
+
+Followers, shares and the verified badge are available for TikTok only. Views and comments are missing for many Instagram posts.
 
 ### Text availability
 
-Not every post contains all three sources of text. Image text is much more common on Instagram, while speech transcripts are much more common on TikTok. Cross-platform differences in the combined `text` field may therefore reflect what could be extracted from each platform as well as differences in what users posted. Use `text_source`, `text_ocr`, and `text_transcript` when evaluating which material was available for each post.
+Not every post has all three kinds of text. Image text is much more common on Instagram, and speech much more common on TikTok. A difference between platforms in the combined `text` column may therefore come from what we could extract, not only from what people posted. Use `text_source`, `text_ocr` and `text_transcript` to see what each post had.
 
 ## Known limitations
 
-- The language detector has no measured accuracy. A validation sample was drawn but has not yet been labelled, so language distributions should be treated as approximate.
-- Near-duplicate groups were generated algorithmically and have not been manually validated.
-- `author_actor_role` is populated only for accounts on the curated seed list. A blank value means that the account was not classified, not that it was ordinary or unaffiliated.
-- `location_bucket` is inferred from hashtags and text. It is not a verified user location.
-- Speech-transcript quality has not been evaluated against reference transcripts. Nepali, mixed-language, and chant-heavy audio may contain transcription errors, and these errors carry into the English translations.
-- Retrospective collection excludes posts deleted or made private before retrieval.
-- Relevance labels and other derived variables are outputs of rules or models and should not be treated as ground truth.
+- We have not measured how accurate the language labels are. A sample has been set aside for checking but not yet labelled, so treat counts by language as approximate.
+- Near-copy groups were found automatically and have not been checked by hand.
+- `author_actor_role` is filled in only for 69 accounts from our seed list. A blank means the account was not coded, not that it is an ordinary or unaffiliated account.
+- `location_bucket` is a guess from hashtags and text, not a confirmed location.
+- We have not checked the speech transcripts against correct versions. Nepali, mixed-language and chanting audio may be transcribed wrongly, and those mistakes carry into the English translations.
+- Posts deleted or made private before we collected them are missing.
+- The relevance labels and other labels we added come from rules or models, so they will contain mistakes.
 
 Further methodological and validation details are provided in the accompanying paper.
 
@@ -187,7 +202,7 @@ Further methodological and validation details are provided in the accompanying p
 
 This dataset is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Attribution is required.
 
-The licence covers the released dataset, including its curated structure, metadata, derived labels, documentation, and codebook. Because the dataset contains pseudonymised public social media text, users remain responsible for ensuring that their work complies with applicable laws, platform terms, institutional ethics requirements, and the privacy guidance provided here.
+The licence covers the dataset as we release it, including its structure, the labels we added, this README and the codebook. The dataset contains public social media text, so you are responsible for making sure your work follows the law, platform rules, your institution's ethics requirements and the privacy guidance here.
 
 The posts concern participation in a politically sensitive movement. Please do not:
 
