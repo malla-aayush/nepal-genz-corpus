@@ -20,7 +20,7 @@ All counts and figures were measured from the released data.
 | `row_id` | text | 100% | 86,099 distinct | Unique ID for each row. It has no other meaning. |
 | `author_pseudonym` † | text | 100% | 18,987 distinct | Code for the account that posted. The same account has the same code in every row. It cannot be turned back into a username. |
 | `platform` | text | 100% | `tiktok`, `instagram` | Source platform. |
-| `phase` † | text | 100% | 7 distinct | Political phase, based on the posting date. The phases and their dates are listed in `README.md`. |
+| `phase` † | text | 100% | `before_ban`, `before_protest`, `active_protest`, `political_transition`, `post_transition`, `aftermath` | Political phase, based on the posting date. The phases and their dates are listed in `README.md`. |
 | `iso_year_week` | text | 100% | 56 distinct, e.g. `2025-W37` | Week of posting (ISO year and week number), given instead of the exact date. |
 | `hour_block_npt` | text | 100% | `00-05 night`, `06-11 morning`, `12-17 afternoon`, `18-23 evening` | Six-hour block of the posting time in Nepal time. |
 | `dow_npt` | text | 100% | `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun` | Day of week in Nepal time. |
@@ -75,9 +75,11 @@ A few accounts posted a great deal: the busiest 1% made **42% (Instagram) and 53
 
 ### `phase`
 
-We assigned the phases ourselves; the platforms do not provide them. The dates and events behind each phase, and a statistical check on them, are in the phase section of `README.md`.
+We assigned the phases ourselves; the platforms do not provide them. They are the six phases used in the accompanying paper. The dates and events behind each phase, and a statistical check on them, are in the phase section of `README.md`.
 
-Note that `phase` can narrow down a post's date more than `iso_year_week` does. For example, a `ban_active` post must be from one of four days.
+The paper's analysis ends on 12 June 2026, but `aftermath` here runs to 18 June, the end of our collection. This adds 389 TikTok posts that the paper does not cover.
+
+Note that `phase` can narrow down a post's date more than `iso_year_week` does. For example, a `before_protest` post must be from one of four days.
 
 ### `collection_route`
 

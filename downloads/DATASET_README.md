@@ -106,17 +106,20 @@ The codebook explains each of these columns.
 
 ## Political phases
 
-We placed each post in one of seven political phases, based on the date it was posted (in Nepal time). We chose the phases and their dates ourselves, based on events; the platforms do not provide them. The table lists the phases, their dates and the event that marks each one.
+We placed each post in one of six political phases, based on the date it was posted (in Nepal time). We chose the phases and their dates ourselves, based on events; the platforms do not provide them. They are the same phases used in the accompanying paper.
 
-| Phase | Dates (Nepal time) | Posts | Defining event |
-|---|---|---:|---|
-| `pre_ban_baseline` | 1 Jun 2025 – 31 Aug 2025 | 9,474 | Baseline period before movement activity |
-| `pre_ban_buildup` | 1 Sep 2025 – 3 Sep 2025 | 352 | Corruption discourse intensifies ahead of the ban |
-| `ban_active` | 4 Sep 2025 – 7 Sep 2025 | 1,265 | Government blocks 26 social platforms |
-| `protest_active` | 8 Sep 2025 – 12 Sep 2025 | 10,118 | Street protests; the prime minister resigns on 9 September |
-| `transition` | 13 Sep 2025 – 30 Sep 2025 | 5,299 | Interim government formed under Sushila Karki |
-| `post_consolidation` | 1 Oct 2025 – 31 Mar 2026 | 37,006 | Politics settles into ordinary contention |
-| `aftermath` | 1 Apr 2026 – 18 Jun 2026 | 22,585 | Long tail of commemoration and electoral politics |
+| Phase | Dates (Nepal time) | Posts | Movement-related posts | What marks it |
+|---|---|---:|---:|---|
+| `before_ban` | 1 Jun 2025 – 3 Sep 2025 | 9,826 | 1,047 | Before the government restricted social media |
+| `before_protest` | 4 Sep 2025 – 7 Sep 2025 | 1,265 | 672 | Social media restrictions begin on 4 September; street protests have not yet started |
+| `active_protest` | 8 Sep 2025 – 12 Sep 2025 | 10,118 | 7,737 | Street protests begin on 8 September; the ban is lifted and the prime minister resigns on 9 September; an interim government is formed on 12 September |
+| `political_transition` | 13 Sep 2025 – 30 Sep 2025 | 5,299 | 2,789 | The weeks after the interim government was formed |
+| `post_transition` | 1 Oct 2025 – 26 Mar 2026 | 34,983 | 6,864 | The months under the interim government |
+| `aftermath` | 27 Mar 2026 – 18 Jun 2026 | 24,608 | 4,604 | A new prime minister is appointed on 27 March 2026 |
+
+"Movement-related posts" are those with `is_relevant_ontopic = 1`.
+
+The paper's analysis window ends on 12 June 2026, but our collection ran until 18 June. The dataset keeps the 389 posts from 13–18 June (all from TikTok; 24 of them movement-related) in the `aftermath` phase. To match the paper exactly, leave them out.
 
 As a check, we used a statistical method (changepoint detection) to find days when the number of posts per day changed sharply. It found changes on:
 
@@ -125,7 +128,7 @@ As a check, we used a statistical method (changepoint detection) to find days wh
 - 26 February 2026; and
 - 27 May 2026.
 
-The start of the ban phase falls on exactly one of these dates. Most other phase boundaries are within two to nine days of one. The start of the aftermath phase is 34 days from the nearest change, because it marks a political development, not a change in how much people posted.
+The start of `before_protest` falls on exactly one of these dates. The starts of `active_protest`, `political_transition` and `post_transition` are within two to nine days of one. The start of `aftermath` is 29 days from the nearest change, because it marks a political event, not a change in how much people posted.
 
 ## Pseudonymisation and privacy
 
