@@ -55,9 +55,9 @@ All counts and figures were measured from the released data.
 | `collection_route` † | text | 100% | `account`, `hashtag`, `sound`, `search` | How the post was found: from a seed account, a hashtag, a keyword search or a TikTok sound. `search` and `sound` are TikTok only. If a post was found more than once, this is the route of the copy we kept. |
 | `location_bucket` | text | 100% | `inside_nepal`, `outside_nepal` | Rough guess, from hashtags and text, of whether the post was made inside or outside Nepal. Not a confirmed location. |
 | `relevance_prob` | number | 100% | 0.1331–0.8581 | The classifier's score (0 to 1) for how likely the post is about the movement. Higher means more likely. |
-| `is_relevant_classifier` | number | 100% | 0–1 | Step 1 of the relevance labelling: 1 if the classifier marked the post as about the movement. |
-| `is_relevant_clean` | number | 100% | 0–1 | Step 2: the step 1 label after the language and keyword check. |
-| `is_relevant_ontopic` | number | 100% | 0–1 | Final label: 1 if the post is about the movement. Use this one for most analyses. |
+| `is_relevant_classifier` | number | 100% | 0–1 | 1 if the classifier marked the post as about the movement (24,926 posts). The two labels below both start from these posts. |
+| `is_relevant_ontopic` | number | 100% | 0–1 | **Main label.** 1 if the post is about the movement: the classifier's posts minus those removed by the topic check (23,713 posts). Use this one for most analyses. |
+| `is_relevant_clean` | number | 100% | 0–1 | Optional, stricter check: the classifier's posts minus those removed by the language and keyword check (24,617 posts). Not used in the main label. For a stricter set, require both this and `is_relevant_ontopic` (23,424 posts). See `README.md`. |
 | `translation_status` | text | 100% | `translated`, `passthrough`, `pending` | Whether the post was translated. `translated`: `text_english` is a machine translation. `passthrough`: the text was already in English, so `text_english` is a copy of `text`. `pending`: not translated; 1,410 of these 1,411 posts have no text. |
 | `near_duplicate_cluster_id` | text | 3% | 713 distinct | ID of the group of near-copies the post belongs to. Posts with the same ID are near-copies of each other. Blank if the post is not in a group. |
 | `near_duplicate_cluster_size` | number | 3% | 2–122 | Number of posts in the group. |

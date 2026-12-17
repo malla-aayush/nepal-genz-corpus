@@ -83,13 +83,18 @@ The language was detected on the whole caption, hashtags included. A Nepali capt
 
 ## Movement-relevance labels
 
-Many posts in the collection are not about the movement. We decided which ones are in three steps, and kept the result of each step in its own column.
+Many posts in the collection are not about the movement. To find the ones that are, we used an automatic classifier and then two separate checks on its results. Each result is kept in its own column.
 
 1. **Automatic classifier.** A model trained on hand-labelled posts (a logistic-regression classifier on multilingual E5 text embeddings, trained separately for each platform) marked 24,926 posts as about the movement. Result: `is_relevant_classifier`. Its score for each post is in `relevance_prob`.
-2. **Language and keyword check.** We removed posts that were not in Nepali, English or Hindi, unless they contained a movement keyword or came from one of our seed accounts. This step marks 24,617 posts. Result: `is_relevant_clean`.
-3. **Topic check.** A language model (Qwen2.5-14B, run on our own computer) read the posts. We removed a post only when the model judged it off-topic and there was a second clear sign, such as a reference to protests in another country. This step marks 23,713 posts. Result: `is_relevant_ontopic`.
 
-For most analyses, use `is_relevant_ontopic = 1`. These labels come from models and rules, so they will contain mistakes. How well they work is reported in the accompanying paper.
+The two checks below were each applied to these 24,926 posts. They were run separately, not one after the other.
+
+2. **Topic check (used for the final label).** A language model (Qwen2.5-14B, run on our own computer) read the posts. We removed a post only when the model judged it off-topic and there was a second clear sign, such as a reference to protests in another country. 23,713 posts remain. Result: `is_relevant_ontopic`. **This is the main label. Use `is_relevant_ontopic = 1` for most analyses.**
+3. **Language and keyword check (optional, stricter).** This check removes posts that are not in Nepali, English or Hindi, unless they contain a movement keyword or come from one of our seed accounts. 24,617 posts remain. Result: `is_relevant_clean`. It is not part of the main label, because language detection is unreliable on short captions made mostly of hashtags (see "Language and script labels"). Of the 309 posts it removes, 289 pass the topic check. Most of these are captions made only of hashtags, such as `#nepal #genz`, or news about Nepal in other languages, but a few are clearly off-topic.
+
+If you want a stricter set, keep only posts with both `is_relevant_ontopic = 1` and `is_relevant_clean = 1`. This gives 23,424 posts.
+
+These labels come from models and rules, so they will contain mistakes. How well they work is reported in the accompanying paper.
 
 ## Other labels we added
 
