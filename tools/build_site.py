@@ -150,9 +150,15 @@ def file_rows(n_rows: int, n_cols: int, cfg: dict) -> str:
         # Data files can be kept off the site (config "dataOnSite": false) and
         # downloaded from the Zenodo record instead.
         on_site = cfg.get("dataOnSite", True) or not rel.startswith("downloads/data/")
-        cell = (f'<a href="{rel}" download><code>{name}</code></a>' if on_site
-                else f'<code>{name}</code>')
-        where = "" if on_site else " · from the Zenodo record"
+        record = cfg["doi"].rsplit("zenodo.", 1)[-1]
+        if on_site:
+            cell, where = f'<a href="{rel}" download><code>{name}</code></a>', ""
+        elif cfg.get("doiPublished"):
+            cell = (f'<a href="https://zenodo.org/records/{record}/files/{name}?download=1">'
+                    f'<code>{name}</code></a>')
+            where = " · downloads from Zenodo"
+        else:
+            cell, where = f'<code>{name}</code>', " · from the Zenodo record"
         out.append(
             f'          <tr><td class="var-cell">{cell}</td>'
             f'<td data-label="Purpose">{purpose}</td><td data-label="Notes">{notes} · {size_label(path)}{where}</td></tr>')
