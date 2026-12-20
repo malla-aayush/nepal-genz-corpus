@@ -27,5 +27,6 @@ window.SITE_CONFIG = {
       "orcid": "0000-0002-1348-8864"
     }
   ],
-  "contact": "mallaaayush59@gmail.com"
+  "contact": "mallaaayush59@gmail.com",
+  "linkRecord": false
 };

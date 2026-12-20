@@ -10,6 +10,8 @@
   // it points at the files on this site instead (data-fallback, default
   // data.html#files) and can swap its label (data-fallback-label).
   document.querySelectorAll('[data-link="dataset"]').forEach((link) => {
+    // "linkRecord": false hides every link to the Zenodo record.
+    if (config.linkRecord === false) { link.remove(); return; }
     if (config.doiPublished && doiUrl) {
       link.href = doiUrl;
       if (link.dataset.publishedLabel) link.textContent = link.dataset.publishedLabel;
