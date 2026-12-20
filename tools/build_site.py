@@ -153,6 +153,8 @@ def file_rows(n_rows: int, n_cols: int, cfg: dict) -> str:
         record = cfg["doi"].rsplit("zenodo.", 1)[-1]
         if on_site:
             cell, where = f'<a href="{rel}" download><code>{name}</code></a>', ""
+        elif cfg.get("linkRecord") is False:
+            cell, where = f'<code>{name}</code>', " · on Zenodo"
         elif cfg.get("doiPublished"):
             cell = (f'<a href="https://zenodo.org/records/{record}/files/{name}?download=1">'
                     f'<code>{name}</code></a>')
